@@ -14,7 +14,7 @@ NPCs drop their loot **the moment they die** instead of waiting for the corpse t
 
 ## Compatibility
 
-- Hytale `release` 0.7.x (built and tested against 0.7.7)
+- Hytale `release` 0.8.x (built against 0.8.1)
 
 ## Installation
 

@@ -11,7 +11,7 @@
         }
     ],
     "Website": "marggx.dev",
-    "ServerVersion": "^0.7.0",
+    "ServerVersion": "^0.8.0",
     "Dependencies": {
         "Hytale:DamageModule": "*",
         "Hytale:NPC": "*"

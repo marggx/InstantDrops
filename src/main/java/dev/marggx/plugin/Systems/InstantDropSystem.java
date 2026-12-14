@@ -13,7 +13,7 @@ import com.hypixel.hytale.server.core.modules.entity.damage.DeathSystems;
 import com.hypixel.hytale.server.core.modules.entity.item.ItemComponent;
 import com.hypixel.hytale.server.core.modules.item.ItemModule;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import org.joml.Vector3d;
 
@@ -28,7 +28,7 @@ import java.util.List;
 public class InstantDropSystem extends DeathSystems.OnDeathSystem {
 
     @Nonnull
-    private static final Query<EntityStore> QUERY = NPCEntity.getComponentType();
+    private static final Query<EntityStore> QUERY = NPCComponent.getComponentType();
 
     @Nonnull
     @Override
@@ -40,7 +40,7 @@ public class InstantDropSystem extends DeathSystems.OnDeathSystem {
     public void onComponentAdded(@Nonnull Ref<EntityStore> ref, @Nonnull DeathComponent component, @Nonnull Store<EntityStore> store, @Nonnull CommandBuffer<EntityStore> commandBuffer) {
         if (component.getItemsLossMode() != DeathConfig.ItemsLossMode.ALL) return;
 
-        final var npcComponent = commandBuffer.getComponent(ref, NPCEntity.getComponentType());
+        final var npcComponent = commandBuffer.getComponent(ref, NPCComponent.getComponentType());
         if (npcComponent == null) return;
 
         final var role = npcComponent.getRole();
